@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.com/Jaspreet-Bhatia-SI/bhatia-print-calculator-web/sitemap.xml
+Sitemap: https://github.com/Jaspreet-Bhatia-SI/jbsi-prints-web/sitemap.xml
