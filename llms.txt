@@ -1,0 +1,11 @@
+# Bhatia Print Shop | Smart Calculator (Web)
+
+> Interactive web cost estimator for document printing with mixed B&W/Color page ranges, spiral binding rules, UPI checkout links, and WhatsApp order export.
+
+## Pricing Model
+- Normal documents: B&W Rs.4/page, Color Rs.7/page
+- Assignment / Academic Notes: B&W Rs.3/page, Color Rs.5/page
+- Spiral Binding: Rs.25 per copy, free on orders above 50 pages
+
+## Related Version
+- Terminal CLI counterpart located in `bhatia-print-calculator/cli` (`bhatia-print-calculator-cli`).

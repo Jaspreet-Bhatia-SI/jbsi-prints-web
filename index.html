@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhatia Print Shop | Smart Calculator</title>
+    <meta name="description" content="Instant print quote calculator for B&amp;W, color, mixed page ranges, spiral binding, UPI checkout, and WhatsApp order dispatch." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bhatia Print Shop | Smart Calculator" />
+    <meta property="og:description" content="Calculate B&amp;W, color, and mixed printing quotes with free spiral binding over 50 pages." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bhatia Print Shop | Smart Calculator" />
+    <meta name="twitter:description" content="Calculate B&amp;W, color, and mixed printing quotes with free spiral binding over 50 pages." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Pricing Table Styles */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .price-card.special {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .price-card h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .price-card .rate {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .price-card .rate span {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .binding-banner {
+            background: linear-gradient(135deg, var(--secondary), #059669);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            outline: none;
+            color: var(--text-main);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .checkbox-container:hover {
+            border-color: var(--primary);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            accent-color: var(--primary);
+        }
+
+        .dynamic-panel {
+            display: none;
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Summary Section */
+        .summary-card {
+            display: none;
+            border: 2px solid var(--primary);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-item span:first-child {
+            color: var(--text-muted);
+        }
+
+        .summary-total {
+            margin-top: 15px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .qr-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            padding: 10px;
+        }
+
+        .qr-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .upi-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .upi-text strong {
+            color: var(--text-main);
+            user-select: all;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebc5b;
+            transform: translateY(-2px);
+        }
+
+        .btn-upi {
+            background: #0f172a;
+            color: white;
+        }
+
+        .error-hint {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-print"></i> Bhatia Print Shop</h1>
+            <p>Quality prints delivered fast</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Normal Prints</h3>
+                <div class="rate">Black & White <span>₹4/pg</span></div>
+                <div class="rate">Color <span>₹7/pg</span></div>
+            </div>
+            <div class="price-card special">
+                <h3>Assignments / Projects</h3>
+                <div class="rate">Black & White <span>₹3/pg</span></div>
+                <div class="rate">Color <span>₹5/pg</span></div>
+            </div>
+        </div>
+        <div class="binding-banner">
+            <i class="fas fa-book"></i> Spiral Binding: ₹25 (FREE for documents over 50 pages!)
+        </div>
+
+        <div class="card">
+            <div class="section-title">
+                <i class="fas fa-file-invoice"></i> Create Your Order
+            </div>
+
+            <div class="form-group">
+                <label>Your Full Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name">
+                <div id="nameError" class="error-hint">Please enter your name.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Document Category</label>
+                <select id="docCategory">
+                    <option value="normal">Normal Print</option>
+                    <option value="assignment">Assignment / Project / Practical File</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Total Pages in PDF</label>
+                <input type="number" id="totalPages" min="1" value="1">
+                <div id="totalPagesError" class="error-hint">Please enter a valid page count.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Print Type</label>
+                <select id="printType">
+                    <option value="bw">All Black & White</option>
+                    <option value="color">All Color</option>
+                    <option value="mixed">Mixed (B&W + Color)</option>
+                </select>
+            </div>
+
+            <div id="mixedPanel" class="dynamic-panel">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Color Page Numbers (e.g. 1, 4, 10-15)</label>
+                    <input type="text" id="colorPageNumbers" placeholder="Enter page numbers or ranges">
+                    <div id="colorCountError" class="error-hint">Calculated color pages exceed total pages or format is
+                        invalid.</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Print Sides</label>
+                <select id="printSides">
+                    <option value="single">Single Sided</option>
+                    <option value="double">Double Sided</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Copies</label>
+                <input type="number" id="copies" min="1" value="1">
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="spiralBinding">
+                    <span>Add Spiral Binding?</span>
+                </label>
+            </div>
+
+            <button id="calculateBtn" class="btn btn-primary">
+                <i class="fas fa-calculator"></i> Calculate Total Price
+            </button>
+        </div>
+
+        <div id="summaryCard" class="card summary-card">
+            <div class="section-title">
+                <i class="fas fa-check-circle"></i> Order Summary
+            </div>
+
+            <div id="summaryRows">
+            </div>
+
+            <div class="summary-total">
+                <span>Grand Total</span>
+                <span id="finalTotal">₹0</span>
+            </div>
+
+            <div class="qr-section">
+                <div class="qr-image">
+                    <img src="qr.png" alt="Jaspreet UPI QR">
+                </div>
+                <div class="upi-text">
+                    UPI ID: <strong>bhatiajaspreet161@oksbi</strong>
+                </div>
+                <a id="upiDeepLink" href="#" class="btn btn-upi">
+                    <i class="fas fa-mobile-alt"></i> Pay using UPI App
+                </a>
+            </div>
+
+            <button id="whatsappBtn" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Send Order Details to WhatsApp
+            </button>
+            <p
+                style="text-align: center; font-size: 0.85rem; color: var(--danger); margin-top: 12px; font-weight: 500;">
+                <i class="fas fa-exclamation-circle"></i> Please attach your PDF file AND a screenshot of your payment
+                in the WhatsApp chat.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const UI = {
+            customerName: document.getElementById('customerName'),
+            category: document.getElementById('docCategory'),
+            totalPages: document.getElementById('totalPages'),
+            printType: document.getElementById('printType'),
+            mixedPanel: document.getElementById('mixedPanel'),
+            colorPageNums: document.getElementById('colorPageNumbers'),
+            printSides: document.getElementById('printSides'),
+            copies: document.getElementById('copies'),
+            binding: document.getElementById('spiralBinding'),
+            calculateBtn: document.getElementById('calculateBtn'),
+            summaryCard: document.getElementById('summaryCard'),
+            summaryRows: document.getElementById('summaryRows'),
+            finalTotal: document.getElementById('finalTotal'),
+            whatsappBtn: document.getElementById('whatsappBtn'),
+            upiDeepLink: document.getElementById('upiDeepLink'),
+            nameError: document.getElementById('nameError'),
+            totalPagesError: document.getElementById('totalPagesError'),
+            colorCountError: document.getElementById('colorCountError')
+        };
+
+        const PRICING = {
+            normal: { bw: 4, color: 7 },
+            assignment: { bw: 3, color: 5 },
+            bindingBase: 25
+        };
+
+        function calculateColorPages(inputStr) {
+            if (!inputStr.trim()) return 0;
+            let count = 0;
+            const parts = inputStr.split(',');
+
+            for (let part of parts) {
+                part = part.trim();
+                if (part.includes('-')) {
+                    const range = part.split('-');
+                    if (range.length === 2) {
+                        const start = parseInt(range[0].trim());
+                        const end = parseInt(range[1].trim());
+                        if (!isNaN(start) && !isNaN(end) && start <= end) {
+                            count += (end - start + 1);
+                        }
+                    }
+                } else {
+                    const page = parseInt(part);
+                    if (!isNaN(page)) count++;
+                }
+            }
+            return count;
+        }
+
+        UI.printType.addEventListener('change', () => {
+            UI.mixedPanel.style.display = UI.printType.value === 'mixed' ? 'block' : 'none';
+        });
+
+        UI.calculateBtn.addEventListener('click', () => {
+            // Validation
+            const customerName = UI.customerName.value.trim();
+            const totalPages = parseInt(UI.totalPages.value) || 0;
+            const copies = parseInt(UI.copies.value) || 1;
+            const category = UI.category.value;
+            const type = UI.printType.value;
+
+            let hasError = false;
+
+            if (!customerName) {
+                UI.nameError.style.display = 'block';
+                hasError = true;
+            } else {
+                UI.nameError.style.display = 'none';
+            }
+
+            if (totalPages < 1) {
+                UI.totalPagesError.style.display = 'block';
+                hasError = true;
+            } else {
+                UI.totalPagesError.style.display = 'none';
+            }
+
+            let colorPages = 0;
+            let bwPages = 0;
+            let pageStr = "";
+
+            if (type === 'bw') {
+                bwPages = totalPages;
+                colorPages = 0;
+            } else if (type === 'color') {
+                bwPages = 0;
+                colorPages = totalPages;
+            } else {
+                pageStr = UI.colorPageNums.value;
+                colorPages = calculateColorPages(pageStr);
+
+                if (colorPages > totalPages) {
+                    UI.colorCountError.style.display = 'block';
+                    hasError = true;
+                } else {
+                    UI.colorCountError.style.display = 'none';
+                    bwPages = totalPages - colorPages;
+                }
+            }
+
+            if (hasError) return;
+
+            // Calculations
+            const bwRate = PRICING[category].bw;
+            const colorRate = PRICING[category].color;
+
+            const bwCost = bwPages * bwRate;
+            const colorCost = colorPages * colorRate;
+            const printCostPerBook = bwCost + colorCost;
+
+            let bindingCostPerBook = 0;
+            if (UI.binding.checked) {
+                bindingCostPerBook = totalPages > 50 ? 0 : PRICING.bindingBase;
+            }
+
+            const totalPerBook = printCostPerBook + bindingCostPerBook;
+            const grandTotal = totalPerBook * copies;
+
+            // Update UI
+            UI.summaryCard.style.display = 'block';
+            UI.finalTotal.innerText = `₹${grandTotal}`;
+
+            const categoryName = UI.category.options[UI.category.selectedIndex].text;
+            const sideName = UI.printSides.options[UI.printSides.selectedIndex].text;
+
+            UI.summaryRows.innerHTML = `
+                <div class="summary-item"><span>Name</span><strong>${customerName}</strong></div>
+                <div class="summary-item"><span>Category</span><strong>${categoryName}</strong></div>
+                <div class="summary-item"><span>B&W Pages (${bwPages} × ₹${bwRate})</span><strong>₹${bwCost}</strong></div>
+                <div class="summary-item"><span>Color Pages (${colorPages} × ₹${colorRate})</span><strong>₹${colorCost}</strong></div>
+                <div class="summary-item"><span>Binding (${UI.binding.checked ? 'Spiral' : 'None'})</span><strong>${UI.binding.checked ? (bindingCostPerBook === 0 ? 'FREE' : '₹' + bindingCostPerBook) : '₹0'}</strong></div>
+                <div class="summary-item"><span>Copies</span><strong>${copies}</strong></div>
+            `;
+
+            // UPI Link
+            const upiUrl = `upi://pay?pa=bhatiajaspreet161@oksbi&pn=Bhatia Print Shop&am=${grandTotal}&cu=INR`;
+            UI.upiDeepLink.href = upiUrl;
+
+            // WhatsApp Integration
+            UI.whatsappBtn.onclick = () => {
+                let typeText = type === 'mixed'
+                    ? `Mixed (B&W: ${bwPages}, Color: ${colorPages})\n*Color Pages:* ${pageStr}`
+                    : (type === 'bw' ? 'All Black & White' : 'All Color');
+
+                const bindingStatus = UI.binding.checked
+                    ? (bindingCostPerBook === 0 ? 'Yes (FREE)' : `Yes (₹${PRICING.bindingBase})`)
+                    : 'No';
+
+                const message = `*NEW PRINTING ORDER*\n` +
+                    `--------------------------\n` +
+                    `*Name:* ${customerName}\n` +
+                    `*Category:* ${categoryName}\n` +
+                    `*Total Pages:* ${totalPages}\n` +
+                    `*Print Type:* ${typeText}\n` +
+                    `*Sides:* ${sideName}\n` +
+                    `*Copies:* ${copies}\n` +
+                    `*Spiral Binding:* ${bindingStatus}\n` +
+                    `--------------------------\n` +
+                    `*FINAL TOTAL:* ₹${grandTotal}\n\n` +
+                    `✅ _Please attach your PDF document AND a screenshot of your successful payment to this chat._`;
+
+                const waUrl = `https://wa.me/917717670668?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank');
+            };
+
+            // Smooth Scroll
+            UI.summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+
+</html>
